@@ -1,4 +1,6 @@
+import java.util.Locale;
 import java.util.Scanner;
+import java.util.Stack;
 public class Main{
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
@@ -40,6 +42,50 @@ public class Main{
             wynik += Character.getNumericValue(znak);
         }
         System.out.println("Suma cyfr jest równa " + wynik);
+        //zad4
+        System.out.println("Wpisz wyrażenie arytmetyczne: ");
+        String wyrazenieart = scanner.nextLine();
+        Stack<Character> stack = new Stack<>();
+        boolean czyBlad = false;
+        for(int i = 0; i < wyrazenieart.length(); i++){
+            char znak2 = wyrazenieart.charAt(i);
+            if(znak2 == '('){
+                stack.push(znak2);
+            } else if (znak2 == ')') {
+                stack.push(znak2);
+                if (stack.isEmpty()) {
+                    czyBlad = true;
+                    break;
+                }else{
+                    stack.pop();
+                }
+            }
+        }
+        if (czyBlad || !stack.isEmpty()) {
+            System.out.println("Błędne sparowanie nawiasów");
+        } else {
+            System.out.println("OK");
+        }
+        //zadanie5
+        System.out.println("Podaj łańcuch znaków do zaszyfrowania: ");
+        String text = scanner.nextLine();
+        System.out.println("Podaj przesunięcie: ");
+        int n = scanner.nextInt();
+        StringBuilder zaszyfrowany = new StringBuilder();
+        for (int i = 0; i < text.length(); i++){
+            char symbol = text.charAt(i);
+            if (symbol == ' ') {
+                zaszyfrowany.append(' ');
+            }else{
+                int nowapozycja = (symbol - 'a' + n) % 26;
+                if (nowapozycja < 0) {
+                    nowapozycja += 26;
+                }
+                char nowyZnak = (char) ('a' + nowapozycja);
+                zaszyfrowany.append(nowyZnak);
+            }
+        }
+        System.out.println("Zaszyfrowany tekst: " + zaszyfrowany.toString());
         scanner.close();
     }
 }
