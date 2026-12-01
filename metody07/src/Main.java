@@ -30,6 +30,12 @@ public class Main {
         }
         //zad8
         System.out.println("Liczba wystapien: " + strFindAndCount("ala ma ala", "ala"));
+
+        //zad9
+        int[] kolor = HTMLColor2RGB("#FF8040");
+        System.out.println("Czerwony: " + kolor[0]);
+        System.out.println("Zielony: " + kolor[1]);
+        System.out.println("Niebieski: " + kolor[2]);
     }
 
     //zad1 - Silnia iteracyjnie
@@ -199,4 +205,14 @@ public class Main {
         }
         return licznik;
     }
+
+
+        //ZADANIE NA 6
+        public static int[] HTMLColor2RGB(String color) {
+            int czerwony = Integer.parseInt(color.substring(1, 3), 16);
+            int zielony = Integer.parseInt(color.substring(3, 5), 16);
+            int niebieski = Integer.parseInt(color.substring(5, 7), 16);
+            int[] rgb = {czerwony, zielony, niebieski};
+            return rgb;
+        }
 }
