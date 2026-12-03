@@ -1,5 +1,4 @@
 public class Main {
-
     public static void main(String[] args) {
 
         //zad1
@@ -18,6 +17,10 @@ public class Main {
 
         //zad5
         System.out.println("Pozycja tekstu: " + strfind("programowanie", "gram"));
+
+        //zad6
+        String napis = "Mam urodziny w lipsu";
+        System.out.println("Liczba slów wynosi: " + wordCount(napis));
     }
 
     //zad1 - Silnia iteracyjnie
@@ -28,6 +31,7 @@ public class Main {
         }
         return wynik;
     }
+
     //zad1 - Silnia rekurencyjnie
     public static int silniaRekurencyjna(int n) {
         if (n == 0 || n == 1) {
@@ -35,6 +39,7 @@ public class Main {
         }
         return n * silniaRekurencyjna(n - 1);
     }
+
     //zad 2 Fibonacci iteracyjnie
     public static int fibonacciIteracyjna(int n) {
         if (n == 0) {
@@ -53,6 +58,7 @@ public class Main {
         }
         return wynik;
     }
+
     //zad2 Fibonacci rekurencyjnie
     public static int fibonacciRekurencyjna(int n) {
         if (n == 0) {
@@ -103,4 +109,25 @@ public class Main {
         }
         return -1;
     }
+
+    //zad6
+    static int wordCount(String text2) {
+        if (text2 == null || text2.isEmpty()) {
+            return 0;
+        }
+        int count = 0;
+        boolean inWord = false;
+        for (int i = 0; i < text2.length(); i++) {
+            char znak2 = text2.charAt(i);
+            if (Character.isWhitespace(znak2)) {
+                inWord = false;
+            } else if (!inWord) {
+                inWord = true;
+                count++;
+            }
+        }
+        return count;
+    }
 }
+
+
